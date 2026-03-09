@@ -1,0 +1,170 @@
+.page-container {
+    /* padding: 2rem; */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Form Styles */
+.employee-form {
+    margin-top: 1.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Increased specificity to ensure styles apply over global resets */
+.employee-form .btn-cancel {
+    background-color: transparent !important;
+    color: var(--error) !important;
+    border: 1px solid var(--error) !important;
+    padding: 9px 10px 11px 6px;
+    border-radius: 13px;
+}
+
+.employee-form .btn-cancel:hover {
+    background-color: var(--bg-surface) !important;
+    /* fallback if light opacity needed, ideally define --error-bg-hover */
+    color: var(--error) !important;
+    border-color: var(--error) !important;
+    opacity: 0.8;
+}
+
+.employee-form .btn-submit {
+    background-color: var(--primary) !important;
+    color: var(--text-on-primary) !important;
+    border: 1px solid var(--primary) !important;
+    padding: 9px 10px 11px 6px;
+    border-radius: 13px;
+}
+
+.employee-form .btn-submit:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        /* Changed to single column for mobile readability */
+    }
+
+    .page-container {
+        padding: 0px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        /* Stack buttons on mobile */
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .employee-form {
+        margin-top: 0rem;
+    }
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Note: ideally these colors should come from themes too if they change per theme, 
+   but status colors usually stay consistent. 
+   Using rgba is okay, but consider moving to var(--status-success-bg) later */
+.status-active {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.status-inactive {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--error);
+}
+
+.status-on-leave {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.icon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.icon-btn:active {
+    transform: translateY(0);
+}
+
+.icon-btn.edit {
+    color: var(--primary);
+    background-color: transparent;
+    border: 1px solid var(--primary);
+}
+
+.icon-btn.edit:hover {
+    background-color: var(--primary);
+    color: var(--text-on-primary, #ffffff);
+}
+
+.icon-btn.delete {
+    color: var(--error);
+    background-color: transparent;
+    border: 1px solid var(--error);
+}
+
+.icon-btn.delete:hover {
+    background-color: var(--error);
+    color: #ffffff;
+}
+
+.icon-btn.view {
+    color: var(--info, #06b6d4);
+    background-color: transparent;
+    border: 1px solid var(--info, #06b6d4);
+}
+
+.icon-btn.view:hover {
+    background-color: var(--info, #06b6d4);
+    color: #ffffff;
+}

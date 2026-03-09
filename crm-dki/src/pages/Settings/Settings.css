@@ -1,0 +1,360 @@
+.settings-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header & Tabs */
+.settings-header-box {
+    margin-bottom: 20px;
+    /* Reduced from 2.5rem */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings-main-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary-color) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Added standard property */
+    -webkit-text-fill-color: transparent;
+}
+
+.settings-tabs {
+    display: flex;
+    background: var(--bg-surface);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.settings-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.settings-tab:hover {
+    color: var(--text-primary);
+}
+
+.settings-tab.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
+
+/* Sections */
+.settings-section {
+    background: var(--bg-surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 24px;
+    /* Reduced from 3rem */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 24px;
+    /* Reduced from 3rem */
+}
+
+.settings-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Branding & Logo Modern Styles */
+.branding-container.center-aligned {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 400px;
+    /* Reduced max-width for tighter feel */
+    margin: 0 auto;
+    gap: 20px;
+    /* Reduced from 1.5rem */
+}
+
+.logo-upload-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    /* Reduced from 1rem */
+}
+
+.logo-preview-large {
+    width: 120px;
+    /* Reduced from 140px */
+    height: 120px;
+    /* Reduced from 140px */
+    border-radius: 50%;
+    border: 3px solid var(--bg-card);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-muted);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.logo-preview-large:hover .edit-overlay {
+    opacity: 1;
+}
+
+.logo-preview-img-large {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.logo-placeholder-large {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.active .logo-placeholder-large {
+    color: white;
+}
+
+.edit-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 12px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    cursor: pointer;
+}
+
+.edit-overlay span {
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hidden-input {
+    display: none;
+}
+
+.logo-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    /* Reduced from 0.75rem */
+}
+
+.btn-upload-text {
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    background: rgba(99, 102, 241, 0.08);
+    /* Subtle background for button */
+    padding: 6px 14px;
+    border-radius: 99px;
+    transition: all 0.2s;
+}
+
+.btn-upload-text:hover {
+    background: rgba(99, 102, 241, 0.15);
+    transform: translateY(-1px);
+}
+
+.btn-remove-text {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 13px;
+    cursor: pointer;
+    opacity: 0.8;
+    padding: 4px 10px;
+    border-radius: 99px;
+    transition: all 0.2s;
+}
+
+.btn-remove-text:hover {
+    opacity: 1;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+    /* Center content within full-width containers */
+    margin-bottom: 8px;
+    /* Manage spacing from bottom elements */
+}
+
+/* Specific centering for the label */
+.full-width label {
+    display: block;
+    /* Ensure block display for centering */
+    text-align: center;
+    margin-bottom: 8px;
+    /* Reduced from 0.8rem */
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.modern-input {
+    width: 100%;
+    padding: 10px 16px;
+    /* Slightly reduced padding */
+    font-size: 15px;
+    text-align: center;
+    background: var(--bg-muted);
+    /* Ensure this is distinct from card bg */
+    border: 1px solid var(--border-color);
+    /* Added border */
+    border-radius: 12px;
+    color: var(--text-primary);
+    transition: all 0.2s;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+    /* Inner shadow for depth */
+}
+
+.modern-input:focus {
+    background: var(--bg-surface);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Theme Cards (Refined for consistent sizing) */
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.theme-card {
+    border-radius: 16px;
+    padding: 14px;
+    background: var(--bg-card);
+    border: 1px solid transparent;
+    /* default transparent border */
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.theme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.theme-card.active {
+    background: var(--bg-surface);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--primary-color), 0 8px 16px rgba(99, 102, 241, 0.15);
+}
+
+.theme-preview {
+    height: 110px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    /* spacing between preview and text */
+}
+
+.helper-text.center {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    /* Ensure spacing below helper text */
+}
+
+/* Save Button Styles */
+.actions-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    /* Reduced from 2rem */
+    width: 100%;
+}
+
+.btn-save {
+    background: #4f46e5;
+    /* Fallback for var(--primary-color) just in case */
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    /* Stronger indigo gradient */
+    color: #ffffff !important;
+    /* Force white text */
+    border: none;
+    padding: 12px 36px;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    /* Matching shadow */
+    transition: all 0.3s transform, box-shadow;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.4);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}

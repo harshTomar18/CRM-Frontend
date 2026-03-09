@@ -1,0 +1,74 @@
+.dashboard-layout {
+    min-height: 100vh;
+    display: flex;
+}
+
+.main-content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+    /* Matches Sidebar.css */
+}
+
+.main-content-wrapper.collapsed {
+    margin-left: 90px;
+}
+
+.main-content-wrapper.expanded {
+    margin-left: 280px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+
+    .main-content-wrapper.collapsed,
+    .main-content-wrapper.expanded {
+        margin-left: 0;
+        /* No margin on mobile, sidebar is overlay */
+    }
+
+    .main-content {
+        padding: 0px;
+        /* Reduce padding on mobile */
+    }
+}
+
+.main-content {
+    flex: 1;
+    padding: 12px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Mobile Backdrop */
+.mobile-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent black */
+    z-index: 90;
+    /* Below sidebar (100) but above header (50) */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.mobile-backdrop.visible {
+    opacity: 1;
+    pointer-events: auto;
+    display: block;
+}
+
+/* Hide on desktop */
+@media (min-width: 769px) {
+    .mobile-backdrop {
+        display: none !important;
+    }
+}

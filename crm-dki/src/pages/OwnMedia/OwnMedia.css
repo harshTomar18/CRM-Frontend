@@ -1,0 +1,83 @@
+/* OwnMedia.css */
+
+/* Reusing Departments styles */
+@import '../Departments/Departments.css';
+
+/* Stats Component Styles */
+.stats-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.stats-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Card Icon & Badge Overrides using CSS Variables */
+.dept-card {
+    /* --dept-color is set inline in the JSX */
+}
+
+/* Override or extend dept-icon-wrapper to use the variable */
+.dept-card .dept-icon-wrapper {
+    color: var(--dept-color);
+    background-color: color-mix(in srgb, var(--dept-color), transparent 90%);
+}
+
+.dept-card .dept-badge {
+    color: var(--dept-color);
+    border-color: color-mix(in srgb, var(--dept-color), transparent 70%);
+    background-color: color-mix(in srgb, var(--dept-color), transparent 90%);
+}
+
+.dept-footer-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid color-mix(in srgb, var(--dept-color), transparent 80%);
+    border-top-color: var(--dept-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sub-page Styles */
+.subpage-container {
+    padding: 2rem;
+}
+
+.subpage-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.subpage-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.subpage-text {
+    color: var(--text-secondary);
+}
+
+/* Dark mode adjustments for subpage card */
+[data-theme='midnight'] .subpage-card,
+[data-theme='stormy'] .subpage-card {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}

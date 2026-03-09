@@ -1,0 +1,94 @@
+.gradient-stat-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease-in-out;
+    height: 100%;
+}
+
+.gradient-stat-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Variant Gradients */
+.gradient-stat-card.variant-pink {
+    background: var(--card-gradient-1);
+}
+
+.gradient-stat-card.variant-blue {
+    background: var(--card-gradient-2);
+}
+
+.gradient-stat-card.variant-green {
+    background: var(--card-gradient-3);
+}
+
+/* Content Layout */
+.gsc-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.gsc-info h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 0.75rem;
+}
+
+.gsc-value {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.gsc-trend {
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.gsc-icon {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+/* Decorative Circles */
+.gsc-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1;
+}
+
+.gsc-circle-1 {
+    width: 200px;
+    height: 200px;
+    right: -50px;
+    bottom: -50px;
+}
+
+.gsc-circle-2 {
+    width: 140px;
+    height: 140px;
+    right: 60px;
+    bottom: 40px;
+}
+
+/* Override lucide icon color to white just in case */
+.gsc-icon svg {
+    color: white;
+}
